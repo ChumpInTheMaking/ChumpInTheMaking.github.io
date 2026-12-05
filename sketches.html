@@ -72,6 +72,37 @@
     padding:22px;
   }
 
+  /* Section jump links */
+  .section-nav{
+    display:flex;
+    gap:20px;
+    margin:0 0 22px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--divider);
+    font-size:19px;
+  }
+  .section-nav a{ color:var(--text-dim); text-decoration:none; }
+  .section-nav a:hover,
+  .section-nav a:focus-visible{ color:var(--accent-gold); outline:none; }
+
+  /* Sections */
+  .sketch-section + .sketch-section{
+    margin-top:30px;
+    padding-top:22px;
+    border-top:1px solid var(--divider);
+  }
+
+  .section-title{
+    font-family:'Press Start 2P', monospace;
+    font-size:12px;
+    font-weight:normal;
+    letter-spacing:1px;
+    color:var(--accent-gold);
+    margin:0 0 16px;
+    text-shadow:2px 2px 0 #000;
+    scroll-margin-top:16px;
+  }
+
   .sketch-grid{
     display:grid;
     grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
@@ -125,6 +156,7 @@
 
   @media (max-width:600px){
     .campaign-title{ font-size:11px; }
+    .section-title{ font-size:10px; }
     .sketch-grid{ grid-template-columns:repeat(2, 1fr); gap:12px; }
   }
 </style>
@@ -136,90 +168,115 @@
   <p class="campaign-sub">— Sketches —</p>
 
   <div class="board">
-    <div class="sketch-grid">
 
-      <!--
-        TO ADD A SKETCH:
-        1. Put the image in images/sketches/ (e.g. images/sketches/vellora.png)
-        2. Copy the <figure> block below, paste it inside this grid, and edit the
-           image path, alt text, name, and note. Delete the "empty" box once you
-           have your first sketch.
+    <nav class="section-nav" aria-label="Sketch sections">
+      <a href="#characters">Characters</a>
+      <a href="#sessions">Sessions</a>
+    </nav>
+
+    <!--
+      TO ADD A SKETCH:
+      1. Put the image in the matching subfolder:
+           images/sketches/characters/   (e.g. images/sketches/characters/vellora3.png)
+           images/sketches/sessions/     (e.g. images/sketches/sessions/session2_the_tower.png)
+      2. Copy the <figure> block below, paste it inside the matching grid
+         (Characters or Sessions), and edit the image path, alt text, name,
+         and note. Delete the "empty" box in a section once it has a sketch.
 
       <figure class="sketch-card">
-        <a href="images/sketches/vellora.png" target="_blank" rel="noopener">
-          <img src="images/sketches/vellora.png" alt="Sketch of Vellora">
+        <a href="images/sketches/characters/vellora3.png" target="_blank" rel="noopener">
+          <img src="images/sketches/characters/vellora3.png" alt="Sketch of Vellora">
           <figcaption>
             <div class="sketch-name">Vellora</div>
             <div class="sketch-note">Warrior of Mercy</div>
           </figcaption>
         </a>
       </figure>
-      -->
-      <figure class="sketch-card">
-        <a href="images/sketches/roland1.png" target="_blank" rel="noopener">
-          <img src="images/sketches/roland1.png" alt="Sketch of Roland">
-        </a>
-      </figure>
+    -->
 
-      <figure class="sketch-card">
-        <a href="images/sketches/roland2.png" target="_blank" rel="noopener">
-          <img src="images/sketches/roland2.png" alt="Sketch of Roland">
-        </a>
-      </figure>
+    <section class="sketch-section" aria-labelledby="characters">
+      <h2 class="section-title" id="characters">Characters</h2>
+      <div class="sketch-grid">
 
-      <figure class="sketch-card">
-        <a href="images/sketches/vellora1.png" target="_blank" rel="noopener">
-          <img src="images/sketches/vellora1.png" alt="Sketch of Vellora">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/roland1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/roland1.png" alt="Sketch of Roland">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/vellora2.png" target="_blank" rel="noopener">
-          <img src="images/sketches/vellora2.png" alt="Sketch of Vellora">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/roland2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/roland2.png" alt="Sketch of Roland">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/lars1.png" target="_blank" rel="noopener">
-          <img src="images/sketches/lars1.png" alt="Sketch of Lars">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/vellora1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/vellora1.png" alt="Sketch of Vellora">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/lars2.png" target="_blank" rel="noopener">
-          <img src="images/sketches/lars2.png" alt="Sketch of Lars">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/vellora2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/vellora2.png" alt="Sketch of Vellora">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/teeby1.png" target="_blank" rel="noopener">
-          <img src="images/sketches/teeby1.png" alt="Sketch of Teeby">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/lars1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/lars1.png" alt="Sketch of Lars">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/teeby2.png" target="_blank" rel="noopener">
-          <img src="images/sketches/teeby2.png" alt="Sketch of Teeby">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/lars2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/lars2.png" alt="Sketch of Lars">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/rusty1.png" target="_blank" rel="noopener">
-          <img src="images/sketches/rusty1.png" alt="Sketch of Rusty">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/teeby1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/teeby1.png" alt="Sketch of Teeby">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/rusty2.png" target="_blank" rel="noopener">
-          <img src="images/sketches/rusty2.png" alt="Sketch of Rusty">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/teeby2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/teeby2.png" alt="Sketch of Teeby">
+          </a>
+        </figure>
 
-      <figure class="sketch-card">
-        <a href="images/sketches/session1_taking_the_crystal.png" target="_blank" rel="noopener">
-          <img src="images/sketches/session1_taking_the_crystal.png" alt="Session 1 sketch">
-        </a>
-      </figure>
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/rusty1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/rusty1.png" alt="Sketch of Rusty">
+          </a>
+        </figure>
+
+        <figure class="sketch-card">
+          <a href="images/sketches/characters/rusty2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/rusty2.png" alt="Sketch of Rusty">
+          </a>
+        </figure>
+
+      </div>
+    </section>
+
+    <section class="sketch-section" aria-labelledby="sessions">
+      <h2 class="section-title" id="sessions">Sessions</h2>
+      <div class="sketch-grid">
+
+        <figure class="sketch-card">
+          <a href="images/sketches/sessions/session1_taking_the_crystal.png" target="_blank" rel="noopener">
+            <img src="images/sketches/sessions/session1_taking_the_crystal.png" alt="Session 1 sketch">
+            <figcaption>
+              <div class="sketch-name">Session 1</div>
+              <div class="sketch-note">The Red Wings take the Water Crystal from Mysidia.</div>
+          </figcaption>
+          </a>
+        </figure>
+
+      </div>
+    </section>
 
   </div>
 </div>
