@@ -103,6 +103,19 @@
     scroll-margin-top:16px;
   }
 
+  /* Subsections (one per session) */
+  .session-group + .session-group{ margin-top:26px; }
+
+  .subsection-title{
+    font-size:24px;
+    font-weight:normal;
+    color:var(--text-main);
+    margin:0 0 12px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--divider);
+    scroll-margin-top:16px;
+  }
+
   .sketch-grid{
     display:grid;
     grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
@@ -142,7 +155,7 @@
   .sketch-name{ font-size:19px; color:var(--text-main); }
   .sketch-card:hover .sketch-name,
   .sketch-card:focus-within .sketch-name{ color:var(--accent-gold); }
-  .sketch-note{ font-size:14px; color:var(--text-dim); }
+  .sketch-note{ font-size:16px; color:var(--text-dim); }
 
   .empty{
     grid-column:1 / -1;
@@ -157,6 +170,7 @@
   @media (max-width:600px){
     .campaign-title{ font-size:11px; }
     .section-title{ font-size:10px; }
+    .subsection-title{ font-size:22px; }
     .sketch-grid{ grid-template-columns:repeat(2, 1fr); gap:12px; }
   }
 </style>
@@ -177,18 +191,24 @@
     <!--
       TO ADD A SKETCH:
       1. Put the image in the matching subfolder:
-           images/sketches/characters/   (e.g. images/sketches/characters/vellora3.png)
-           images/sketches/sessions/     (e.g. images/sketches/sessions/session2_the_tower.png)
-      2. Copy the <figure> block below, paste it inside the matching grid
-         (Characters or Sessions), and edit the image path, alt text, name,
-         and note. Delete the "empty" box in a section once it has a sketch.
+           Characters: images/sketches/characters/<name>/
+                       (e.g. images/sketches/characters/vellora/vellora3.png)
+           Sessions:   images/sketches/sessions/session<N>/
+                       (e.g. images/sketches/sessions/session3/session3_the_tower.png)
+         Starting a new character or session? Create its folder first.
+      2. Copy a <figure> block, paste it inside the matching grid, and edit
+         the image path, alt text, and note.
+
+      TO ADD A NEW SESSION:
+      Copy a whole <div class="session-group"> block in the Sessions section,
+      paste it after the last session, and change the id, the heading, and
+      the sketches inside it.
 
       <figure class="sketch-card">
-        <a href="images/sketches/characters/vellora3.png" target="_blank" rel="noopener">
-          <img src="images/sketches/characters/vellora3.png" alt="Sketch of Vellora">
+        <a href="images/sketches/sessions/session3/session3_the_tower.png" target="_blank" rel="noopener">
+          <img src="images/sketches/sessions/session3/session3_the_tower.png" alt="Session 3 sketch">
           <figcaption>
-            <div class="sketch-name">Vellora</div>
-            <div class="sketch-note">Warrior of Mercy</div>
+            <div class="sketch-note">Short description of the scene.</div>
           </figcaption>
         </a>
       </figure>
@@ -199,62 +219,62 @@
       <div class="sketch-grid">
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/roland1.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/roland1.png" alt="Sketch of Roland">
+          <a href="images/sketches/characters/roland/roland1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/roland/roland1.png" alt="Sketch of Roland">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/roland2.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/roland2.png" alt="Sketch of Roland">
+          <a href="images/sketches/characters/roland/roland2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/roland/roland2.png" alt="Sketch of Roland">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/vellora1.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/vellora1.png" alt="Sketch of Vellora">
+          <a href="images/sketches/characters/vellora/vellora1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/vellora/vellora1.png" alt="Sketch of Vellora">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/vellora2.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/vellora2.png" alt="Sketch of Vellora">
+          <a href="images/sketches/characters/vellora/vellora2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/vellora/vellora2.png" alt="Sketch of Vellora">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/lars1.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/lars1.png" alt="Sketch of Lars">
+          <a href="images/sketches/characters/lars/lars1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/lars/lars1.png" alt="Sketch of Lars">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/lars2.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/lars2.png" alt="Sketch of Lars">
+          <a href="images/sketches/characters/lars/lars2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/lars/lars2.png" alt="Sketch of Lars">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/teeby1.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/teeby1.png" alt="Sketch of Teeby">
+          <a href="images/sketches/characters/teeby/teeby1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/teeby/teeby1.png" alt="Sketch of Teeby">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/teeby2.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/teeby2.png" alt="Sketch of Teeby">
+          <a href="images/sketches/characters/teeby/teeby2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/teeby/teeby2.png" alt="Sketch of Teeby">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/rusty1.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/rusty1.png" alt="Sketch of Rusty">
+          <a href="images/sketches/characters/rusty/rusty1.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/rusty/rusty1.png" alt="Sketch of Rusty">
           </a>
         </figure>
 
         <figure class="sketch-card">
-          <a href="images/sketches/characters/rusty2.png" target="_blank" rel="noopener">
-            <img src="images/sketches/characters/rusty2.png" alt="Sketch of Rusty">
+          <a href="images/sketches/characters/rusty/rusty2.png" target="_blank" rel="noopener">
+            <img src="images/sketches/characters/rusty/rusty2.png" alt="Sketch of Rusty">
           </a>
         </figure>
 
@@ -263,69 +283,75 @@
 
     <section class="sketch-section" aria-labelledby="sessions">
       <h2 class="section-title" id="sessions">Sessions</h2>
-      <div class="sketch-grid">
 
-        <figure class="sketch-card">
-          <a href="images/sketches/sessions/session1_taking_the_crystal.png" target="_blank" rel="noopener">
-            <img src="images/sketches/sessions/session1_taking_the_crystal.png" alt="Session 1 sketch">
-            <figcaption>
-              <div class="sketch-name">Session 1</div>
-              <div class="sketch-note">The Red Wings take the Water Crystal from Mysidia.</div>
-          </figcaption>
-          </a>
-        </figure>
+      <div class="session-group">
+        <h3 class="subsection-title" id="session-1">Session 1</h3>
+        <div class="sketch-grid">
 
-        <figure class="sketch-card">
-          <a href="images/sketches/sessions/session1_roland_manticore.png" target="_blank" rel="noopener">
-            <img src="images/sketches/sessions/session1_roland_manticore.png" alt="Session 1 sketch">
-            <figcaption>
-              <div class="sketch-name">Session 1</div>
-              <div class="sketch-note">Roland delivers a mighty blow to a manticore.</div>
-          </figcaption>
-          </a>
-        </figure>
+          <figure class="sketch-card">
+            <a href="images/sketches/sessions/session1/session1_taking_the_crystal.png" target="_blank" rel="noopener">
+              <img src="images/sketches/sessions/session1/session1_taking_the_crystal.png" alt="Session 1 sketch">
+              <figcaption>
+                <div class="sketch-note">The Red Wings take the Water Crystal from Mysidia.</div>
+              </figcaption>
+            </a>
+          </figure>
 
-        <figure class="sketch-card">
-          <a href="images/sketches/sessions/session1_vellora_manticore.png" target="_blank" rel="noopener">
-            <img src="images/sketches/sessions/session1_vellora_manticore.png" alt="Session 1 sketch">
-            <figcaption>
-              <div class="sketch-name">Session 1</div>
-              <div class="sketch-note">Vellora defeats a manticore while healing an ally.</div>
-          </figcaption>
-          </a>
-        </figure>
+          <figure class="sketch-card">
+            <a href="images/sketches/sessions/session1/session1_roland_manticore.png" target="_blank" rel="noopener">
+              <img src="images/sketches/sessions/session1/session1_roland_manticore.png" alt="Session 1 sketch">
+              <figcaption>
+                <div class="sketch-note">Roland delivers a mighty blow to a manticore.</div>
+              </figcaption>
+            </a>
+          </figure>
 
-        <figure class="sketch-card">
-          <a href="images/sketches/sessions/session2_vellora_chocobo.png" target="_blank" rel="noopener">
-            <img src="images/sketches/sessions/session2_vellora_chocobo.png" alt="Session 2 sketch">
-            <figcaption>
-              <div class="sketch-name">Session 2</div>
-              <div class="sketch-note">Vellora tames a wild chocobo.</div>
-          </figcaption>
-          </a>
-        </figure>
+          <figure class="sketch-card">
+            <a href="images/sketches/sessions/session1/session1_vellora_manticore.png" target="_blank" rel="noopener">
+              <img src="images/sketches/sessions/session1/session1_vellora_manticore.png" alt="Session 1 sketch">
+              <figcaption>
+                <div class="sketch-note">Vellora defeats a manticore while healing an ally.</div>
+              </figcaption>
+            </a>
+          </figure>
 
-        <figure class="sketch-card">
-          <a href="images/sketches/sessions/session2_party_campfire.png" target="_blank" rel="noopener">
-            <img src="images/sketches/sessions/session2_party_campfire.png" alt="Session 2 sketch">
-            <figcaption>
-              <div class="sketch-name">Session 2</div>
-              <div class="sketch-note">The party rests after a day of travel in Baron.</div>
-          </figcaption>
-          </a>
-        </figure>
-
-        <figure class="sketch-card">
-          <a href="images/sketches/sessions/session2_lars_dragon.png" target="_blank" rel="noopener">
-            <img src="images/sketches/sessions/session2_lars_dragon.png" alt="Session 2 sketch">
-            <figcaption>
-              <div class="sketch-name">Session 2</div>
-              <div class="sketch-note">Lars slays the dragon of mist.</div>
-          </figcaption>
-          </a>
-        </figure>
-
+        </div>
       </div>
+
+      <div class="session-group">
+        <h3 class="subsection-title" id="session-2">Session 2</h3>
+        <div class="sketch-grid">
+
+          <figure class="sketch-card">
+            <a href="images/sketches/sessions/session2/session2_vellora_chocobo.png" target="_blank" rel="noopener">
+              <img src="images/sketches/sessions/session2/session2_vellora_chocobo.png" alt="Session 2 sketch">
+              <figcaption>
+                <div class="sketch-note">Vellora tames a wild chocobo.</div>
+              </figcaption>
+            </a>
+          </figure>
+
+          <figure class="sketch-card">
+            <a href="images/sketches/sessions/session2/session2_party_campfire.png" target="_blank" rel="noopener">
+              <img src="images/sketches/sessions/session2/session2_party_campfire.png" alt="Session 2 sketch">
+              <figcaption>
+                <div class="sketch-note">The party rests after a day of travel in Baron.</div>
+              </figcaption>
+            </a>
+          </figure>
+
+          <figure class="sketch-card">
+            <a href="images/sketches/sessions/session2/session2_lars_dragon.png" target="_blank" rel="noopener">
+              <img src="images/sketches/sessions/session2/session2_lars_dragon.png" alt="Session 2 sketch">
+              <figcaption>
+                <div class="sketch-note">Lars slays the dragon of mist.</div>
+              </figcaption>
+            </a>
+          </figure>
+
+        </div>
+      </div>
+
     </section>
 
   </div>

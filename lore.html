@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baron Expedition — Established Lore</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
@@ -60,6 +61,34 @@
     margin:-14px 0 20px;
   }
 
+  /* Section jump links */
+  .section-nav{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    margin:0 0 26px;
+    font-size:19px;
+  }
+  .section-nav a{ color:var(--text-dim); text-decoration:none; }
+  .section-nav a:hover,
+  .section-nav a:focus-visible{ color:var(--accent-gold); outline:none; }
+
+  /* Category sections */
+  .lore-section + .lore-section{ margin-top:34px; }
+
+  .section-title{
+    font-family:'Press Start 2P', monospace;
+    font-size:12px;
+    font-weight:normal;
+    letter-spacing:1px;
+    color:var(--accent-gold);
+    margin:0 0 16px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--divider);
+    text-shadow:2px 2px 0 #000;
+    scroll-margin-top:16px;
+  }
+
   .panel{
     border:3px solid var(--border-outer);
     outline:3px solid var(--border-inner);
@@ -72,10 +101,6 @@
   }
 
   .lore-header{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    flex-wrap:wrap;
     padding-bottom:10px;
     margin-bottom:12px;
     border-bottom:1px solid var(--divider);
@@ -85,15 +110,6 @@
     font-family:'Press Start 2P', monospace;
     font-size:12px;
     color:var(--accent-gold);
-    letter-spacing:0.5px;
-  }
-
-  .lore-tag{
-    font-size:13px;
-    color:var(--text-dim);
-    border:1px solid var(--divider);
-    border-radius:3px;
-    padding:1px 8px;
     letter-spacing:0.5px;
   }
 
@@ -111,6 +127,11 @@
     font-size:14px;
     margin-top:6px;
   }
+
+  @media (max-width:600px){
+    .campaign-title{ font-size:11px; }
+    .section-title{ font-size:10px; }
+  }
 </style>
 </head>
 <body>
@@ -119,15 +140,27 @@
   <h1 class="campaign-title">Baron Expedition</h1>
   <p class="campaign-sub">— Established Lore —</p>
 
+  <nav class="section-nav" aria-label="Lore categories">
+    <a href="#naming">Naming</a>
+    <a href="#magic">Magic</a>
+    <a href="#history">History</a>
+  </nav>
+
   <!--
     HOW TO EDIT THIS PAGE:
 
     ADD A LORE ENTRY:
       Copy one whole <div class="panel">...</div> block (a full entry,
-      from <div class="panel"> to its closing </div>) and paste it
-      anywhere in the page. Edit the title, tag (History / Factions /
-      Religion / Geography / whatever categories you use — or delete
-      the <span class="lore-tag"> entirely), and the body paragraphs.
+      from <div class="panel"> to its closing </div>) and paste it inside
+      the category section it belongs to (Naming, Magic, or History).
+      Edit the title and the body paragraphs.
+
+    ADD A NEW CATEGORY:
+      Copy a whole <section class="lore-section">...</section> block,
+      paste it after the last section, and change its id, its heading,
+      and the entries inside. Then add a matching link in the
+      <nav class="section-nav"> bar above, e.g. <a href="#religion">Religion</a>
+      (the href must match the heading's id).
 
     REMOVE AN ENTRY:
       Delete its whole <div class="panel">...</div> block.
@@ -136,49 +169,64 @@
     secrets. Treat it as the party's shared reference, not your notes.
   -->
 
-  <div class="panel">
-    <div class="lore-header">
-      <span class="lore-title">World Lore</span>
-      <span class="lore-tag">Naming</span>
-    </div>
-    <div class="lore-body">
-      <p>The Blue Planet has two moons - the Mother and the Maiden, also known as Aurelia.</p>
-    
-    </div>
-  </div>
+  <section class="lore-section" aria-labelledby="naming">
+    <h2 class="section-title" id="naming">Naming</h2>
 
-  <div class="panel">
-    <div class="lore-header">
-      <span class="lore-title">The Six Nations and Four Crystals</span>
-      <span class="lore-tag">History</span>
+    <div class="panel">
+      <div class="lore-header">
+        <span class="lore-title">World Lore</span>
+      </div>
+      <div class="lore-body">
+        <p>The Blue Planet has two moons - the Mother and the Maiden, also known as Aurelia.</p>
+      </div>
     </div>
-    <div class="lore-body">
-      <p>Although there are several towns and settlements that fall outside their jurisdiction, the Six Nations rule the known world. They are Baron, the Airship Kingdom, Mysidia, the Magic Kingdom, Damcyan, the Desert Kingdom, Fabul, the Monastic Kingdom, Troia, the Forest Kingdom, and Eblan, the Ninja Kingdom.</p>
-      <p>Further, the four Crystals have been on the Blue Planet for time immemorial. They consist of the Fire Crystal in Damcyan, the Wind Crystal in Fabul, the Earth Crystal in Troia, and the Water Crystal, formerly of Mysidia, but now in the posession of Baron.</p>
-    </div>
-  </div>
 
-  <div class="panel">
-    <div class="lore-header">
-      <span class="lore-title">The Summoners of Mist</span>
-      <span class="lore-tag">History</span>
+    <div class="panel">
+      <div class="lore-header">
+        <span class="lore-title">Baron Lore</span>
+      </div>
+      <div class="lore-body">
+        <p>The Mirror Lake dominates central Baron, filled by mountain runoff every spring. The lake in turn drains to the oceans via the Silver Thread Rivers. On the way to the Valley of Mist, one must pass through the King's Passage, a naturally defensible nook between the mountain ranges.</p>
+      </div>
     </div>
-    <div class="lore-body">
-      <p>The summoners of Mist have long kept to themselves, living under the jurisdiction of no nation save themselves. Details are sparse, but the people of Mist have a connection with nature of some sort. Rumor says they can summon monsters to fight on their behalf.</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="panel">
-    <div class="lore-header">
-      <span class="lore-title">Baron Lore</span>
-      <span class="lore-tag">History</span>
-    </div>
-    <div class="lore-body">
-      <p>The Mirror Lake dominates central Baron, filled by mountain runoff every spring. The lake in turn drains to the oceans via the Silver Thread Rivers. On the way to the Valley of Mist, one must pass through the King's Passage, a naturally defensible nook between the mountain ranges.</p>
-    </div>
-  </div>
+  <section class="lore-section" aria-labelledby="magic">
+    <h2 class="section-title" id="magic">Magic</h2>
 
-  
+    <div class="panel">
+      <div class="lore-header">
+        <span class="lore-title">Dreams of Magic</span>
+      </div>
+      <div class="lore-body">
+        <p>Magic is rapidly advancing on the Blue Planet - it is an exciting time! Three main dreams, though, elude the wizards around the world: the ability to teleport great distances, the ability to communicate great distances, and the ability to bring the dead back to life.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lore-section" aria-labelledby="history">
+    <h2 class="section-title" id="history">History</h2>
+
+    <div class="panel">
+      <div class="lore-header">
+        <span class="lore-title">The Six Nations and Four Crystals</span>
+      </div>
+      <div class="lore-body">
+        <p>Although there are several towns and settlements that fall outside their jurisdiction, the Six Nations rule the known world. They are Baron, the Airship Kingdom, Mysidia, the Magic Kingdom, Damcyan, the Desert Kingdom, Fabul, the Monastic Kingdom, Troia, the Forest Kingdom, and Eblan, the Ninja Kingdom.</p>
+        <p>Further, the four Crystals have been on the Blue Planet for time immemorial. They consist of the Fire Crystal in Damcyan, the Wind Crystal in Fabul, the Earth Crystal in Troia, and the Water Crystal, formerly of Mysidia, but now in the posession of Baron.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="lore-header">
+        <span class="lore-title">The Summoners of Mist</span>
+      </div>
+      <div class="lore-body">
+        <p>The summoners of Mist have long kept to themselves, living under the jurisdiction of no nation save themselves. Details are sparse, but the people of Mist have a connection with nature of some sort. Rumor says they can summon monsters to fight on their behalf.</p>
+      </div>
+    </div>
+  </section>
+
 </div>
 </body>
 </html>
